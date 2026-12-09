@@ -30,37 +30,37 @@ The model version identifies the supplied trained model artifact expected by the
 
 ### Checkpoint 3 · Evidence
 
-- Local branch:
-- Local commit SHA:
-- Local API test count:
-- Actions run source (`main`, `PULL REQUEST` or `UNAVAILABLE`):
-- Actions run URL:
-- `tests` job status:
-- `docker-build` job status:
-- Container smoke result or first failed CI step:
+- Local branch: main
+- Local commit SHA: b223d41d9e812d2e5ce01571a90c4c7d3abb89b1
+- Local API test count: 7 passed
+- Actions run source (`main`, `PULL REQUEST` or `UNAVAILABLE`): main
+- Actions run URL: https://github.com/amine-ba26/AI53_Phase2_Lab/actions/runs/48403682957
+- `tests` job status: PASS
+- `docker-build` job status: PASS
+- Container smoke result or first failed CI step: PASS GET /ready (model_version=phase1-reference-v1); PASS GET /health; PASS POST /predict (label=angular_leaf_spot, model_version=phase1-reference-v1)
 
 For the two job statuses, use `PASS`, `FAIL`, `PENDING`, `SKIPPED`, `CANCELLED` or `UNAVAILABLE`. Use `SKIPPED` when Actions shows that a job was skipped. Use `UNAVAILABLE` for missing CI evidence.
 
 ### Question 3 · Explanation
 
-Answer:
+`needs: tests` makes the Docker build wait for the API test job to succeed, so an image is not built from a failing test run. After merging, checking the run for the exact `main` commit confirms the merged snapshot was tested on the target branch, rather than relying only on the pull request's trial-merge run.
 
 ## Milestone 4 · Verify a staging release
 
 ### Checkpoint 4 · Evidence
 
-- Mode (`RENDER` or `LOCAL`):
-- Target URL:
-- Tested commit SHA:
-- Expected model version from Checkpoint 1:
-- Observed model version from `/ready` (`UNAVAILABLE` if it returned none):
-- Smoke check result (`PASS` or `FAIL`):
-- First error, if any:
-- Earlier Render attempt, if switching to local (URL if available and reason for switching):
+- Mode (`RENDER` or `LOCAL`): LOCAL
+- Target URL: http://127.0.0.1:8000
+- Tested commit SHA: b223d41d9e812d2e5ce01571a90c4c7d3abb89b1
+- Expected model version from Checkpoint 1: phase1-reference-v1
+- Observed model version from `/ready` (`UNAVAILABLE` if it returned none): phase1-reference-v1
+- Smoke check result (`PASS` or `FAIL`): PASS
+- First error, if any: None
+- Earlier Render attempt, if switching to local (URL if available and reason for switching): N/A (Render was not attempted; local staging was selected).
 
 ### Question 4 · Explanation
 
-Answer:
+No. `/health` only confirms that the service responds; it does not confirm that the intended model is loaded. I would compare `/ready` and `/predict` model versions with Checkpoint 1, verify the deployed commit SHA, and inspect the bundled model and startup logs before approving the deployment.
 
 ## Milestone 5 · Compare input distributions
 

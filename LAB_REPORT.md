@@ -9,7 +9,7 @@ At each milestone, copy the observed results under **Checkpoint**, then answer t
 - GitHub repository URL: https://github.com/amine-ba26/AI53_Phase2_Lab
 - Expected model version: phase1-reference-v1
 - Three class labels: angular_leaf_spot, bean_rust, healthy
-- First pushed commit SHA: pending push
+- First pushed commit SHA: e8ea91a7034e64578b4055b60fd4070c3036479b
 
 ### Question 1 · Explanation
 
@@ -19,12 +19,12 @@ The model version identifies the supplied trained model artifact expected by the
 
 ### Checkpoint 2 · Evidence
 
-- Final API test count after TODO 1:
-- Browser prediction JSON for `data/current/leaf-01.jpg` (`UNAVAILABLE` and the error shown if the page gives no prediction):
+- Final API test count after TODO 1: 7 passed
+- Browser prediction JSON for `data/current/leaf-01.jpg` (`UNAVAILABLE` and the error shown if the page gives no prediction): `{"label":"angular_leaf_spot","confidence":0.5016346573829651,"model_version":"phase1-reference-v1"}`
 
 ### Question 2 · Explanation
 
-Answer:
+`/health` confirms that the service is responding, while `/ready` also checks that the model loaded and reports its version. Including the model version in each prediction makes it possible to identify which model produced the result and detect when a deployment serves an unexpected model.
 
 ## Milestone 3 · Run tests and build in GitHub Actions
 

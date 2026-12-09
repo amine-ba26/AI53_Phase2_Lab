@@ -70,11 +70,17 @@ Fill each row from its own `summary.json`. Use the file from the CURRENT report 
 
 | Batch | Reference mean (`reference_mean`) | Batch mean (`current_mean`) | Method | Score | Threshold | Result (`DRIFT` or `NO DRIFT`) |
 | --- | --- | --- | --- | --- | --- | --- |
-| `CURRENT` | | | | | | |
-| `SHIFTED` | | | | | | |
+| `CURRENT` | 0.4724440528104574 | 0.47574189751633994 | K-S p_value | 0.8079631540901643 | 0.05 | NO DRIFT |
+| `SHIFTED` | 0.4724440528104574 | 0.16466240836601304 | K-S p_value | 1.6911233892144742e-17 | 0.05 | DRIFT |
 
-- Final full test count:
+- Final full test count: 9 passed
 
 ### Question 5 · Explanation
 
-Answer:
+The CURRENT batch has a K-S p-value of 0.8079631540901643, above the 0.05 threshold, so this test finds no brightness drift. The SHIFTED batch has a p-value of 1.6911233892144742e-17, below 0.05, so its brightness distribution is flagged as drift. Lower ambient light, changed camera exposure, or altered image processing could cause this shift. Drift checks compare input distributions; ground-truth labels are needed to compare predictions with the true classes and measure accuracy.
+
+### Team decision · 5.5
+
+Recommended action: REPAIR. The SHIFTED batch is much darker and is flagged for drift, while CURRENT is not. First investigate lighting, camera exposure, and preprocessing, correct the capture issue if confirmed, then monitor a new representative batch. Do not retrain from input drift alone.
+
+If labeled images show lower accuracy after repair, compare the current model and the available alternative on the same representative labeled holdout, including per-class metrics. Switch only if the alternative meets the acceptance criteria without unacceptable regressions; retrain if neither model performs adequately or new training data is needed. In staging, verify the commit and model version, check `/ready`, `/health`, and representative `/predict` outputs, and run the smoke test before approving a release.
